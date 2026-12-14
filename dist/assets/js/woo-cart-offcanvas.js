@@ -97,7 +97,9 @@
 		var $form = $(this);
 		var $btn  = $form.find('.single_add_to_cart_button');
 
-		if (!$btn.length || $btn.hasClass('disabled') || $btn.prop('disabled')) {
+		// The .disabled class alone is not a reason to skip: Extra Product Options adds it
+		// on submit as a double-click lock, and skipping would reload the page.
+		if (!$btn.length || $btn.prop('disabled') || $btn.is('.wc-variation-selection-needed, .wc-variation-is-unavailable')) {
 			return;
 		}
 
@@ -153,7 +155,7 @@
 				window.alert(cwCartOffcanvas.i18n.error);
 			})
 			.always(function () {
-				$btn.removeClass('loading').prop('disabled', false);
+				$btn.removeClass('loading disabled').prop('disabled', false);
 			});
 	});
 
