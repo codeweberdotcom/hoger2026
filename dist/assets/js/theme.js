@@ -423,7 +423,7 @@ var theme = {
   swiperSlider: function () {
     var carousel = document.querySelectorAll(".swiper-container");
     for (let i = 0; i < carousel.length; i++) {
-      var slider1 = carousel[i];
+      const slider1 = carousel[i];
       if (slider1.querySelector(".swiper.swiper-initialized")) continue;
       slider1.classList.add("swiper-container-" + i);
       var controls = document.createElement("div");
@@ -651,16 +651,15 @@ var theme = {
               } else {
                 mainImg.addEventListener("load", calcAndApply);
               }
+              // The listener lives here: calcAndApply is visible only inside syncThumbsHeight
+              var resizeTimer;
+              window.addEventListener("resize", function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(calcAndApply, 100);
+              });
             }
           };
           syncThumbsHeight();
-          var resizeTimer;
-          window.addEventListener("resize", function() {
-            if (swiperTh) {
-              clearTimeout(resizeTimer);
-              resizeTimer = setTimeout(calcAndApply, 100);
-            }
-          });
         }
         // Gallery skeleton: скрыть скелетон и показать swiper после загрузки первого изображения
         var firstSlideImg = swiper.querySelector(".swiper-slide img");
